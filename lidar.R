@@ -1,0 +1,5 @@
+library(lidR)
+las <- readLAS(system.file("extdata", "Megaplot.laz", package = "lidR"))
+las <- classify_ground(las, csf())
+las <- normalize_height(las, tin())
+chm <- rasterize_canopy(las, res = 1, algorithm = pitfree(thresholds = c(0, 5, 10, 15, 20)))
