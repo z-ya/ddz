@@ -20,5 +20,5 @@ Map$addLayer(
                    palette = c("white", "yellow", "green", "darkgreen")),
   name = "AGBD, т/га"
 )
-
+ 
 
