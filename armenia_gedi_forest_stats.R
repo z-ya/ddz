@@ -34,26 +34,6 @@ trees  <- ee$Image("ESA/WorldCover/v200")$select("Map")$eq(10)
 slope_ok <- terrain$select("slope")$lt(25)
 forest <- trees$And(slope_ok)
 
-# ---------- 3. GEDI L4A с фильтрами качества ----------
-gedi <- ee$ImageCollection("LARSE/GEDI/GEDI04_A_002_MONTHLY")$
-  filterBounds(roi)$
-  filterDate("2022-01-01", "2023-12-31")$
-  map(function(img) {
-    m <- img$select("l4_quality_flag")$eq(1)$
-      And(img$select("degrade_flag")$eq(0))
-    img$select("agbd")$updateMask(m)
-  })
-
-agbd <- gedi$mean()$updateMask(forest)$rename("agbd")
-
-# ---------- 4. Карта ----------
-Map$centerObject(roi, 10)
-Map$addLayer(
-  agbd,
-  visParams = list(min = 0, max = 300,
-                   palette = c("white", "yellow", "green", "darkgreen")),
-  name = "AGBD леса, т/га"
-)
 
 # ---------- 5. Статистика по району ----------
 reducer <- ee$Reducer$mean()$
